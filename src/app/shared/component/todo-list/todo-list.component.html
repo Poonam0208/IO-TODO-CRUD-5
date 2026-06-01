@@ -1,0 +1,30 @@
+
+
+<mat-card>
+    <ul *ngIf="getTodo.length > 0; else NoTodo"
+     class="list-group">
+        <li *ngFor="let todo of getTodo; trackBy : TrakByTodoId"
+        class="list-group-item d-flex justify-content-between">
+            <strong>{{todo.todoItem}}</strong>
+
+            <div>
+                <button (click)="onEditTodo(todo)"
+                mat-mini-fab color="primary" class="mr-2">
+                    <mat-icon>edit</mat-icon>
+                </button>
+
+                 <button 
+                 (click)="onRemoveTodo(todo.todoId)"
+                 mat-mini-fab color="warn">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </li>
+    </ul>
+
+    <ng-template #NoTodo>
+        <p class="alert alert-info">
+            No Todo Data !!!
+        </p>
+    </ng-template>
+</mat-card>

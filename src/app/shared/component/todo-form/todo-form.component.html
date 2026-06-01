@@ -1,0 +1,29 @@
+
+
+<mat-card>
+    <mat-card-title>
+        <h2>
+            {{ isInEditMode ? 'Update Todo' : 'Add Todo'}}
+        </h2>
+    </mat-card-title>
+    <div class="form-group">
+        <label for="todoItem">Todo Item</label>
+        <input type="text" #todoItem class="form-control">
+    </div>
+    <div class="form-group">
+        <label for="isComplted">Is Complted</label>
+        <select #isComplted class="form-control">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+    </div>
+    <button
+    (click)="OnTodoAdd()"
+    *ngIf=" !isInEditMode"
+    mat-raised-button color="primary" class="w-100">Add Todo</button>
+
+    <button
+    (click)="onUpdateTodo()"
+    *ngIf=" isInEditMode"
+     mat-raised-button color="primary" class="w-100">Update Todo</button>
+</mat-card>
